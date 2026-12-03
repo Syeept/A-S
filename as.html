@@ -345,7 +345,7 @@
     .portrait{width:min(72%,245px);aspect-ratio:3/4;object-fit:contain;object-position:center center;overflow:visible;margin:0 auto 18px;border:0;padding:0;background:transparent;box-shadow:none}
     .couple-full-name{display:block;font-family:Montserrat,sans-serif;font-size:clamp(1.05rem,3.8vw,1.3rem);font-weight:700;color:var(--cream);line-height:1.45;margin:0 0 6px}
     .couple-name{font-family:'Great Vibes',cursive;font-size:clamp(2.7rem,8vw,4rem);font-weight:400;color:var(--gold);line-height:1.2;margin:4px 0 10px}
-    .couple-info{color:#cfc1ae;font-size:.8rem;margin-top:8px;line-height:1.75;white-space:pre-line}
+    .couple-info{color:#cfc1ae;font-size:.8rem;margin-top:8px;line-height:1.75;white-space:pre-line;text-align:center}
     .couple-joiner{display:block;text-align:center;color:var(--gold);font-family:'Great Vibes',cursive;font-size:clamp(2.5rem,8vw,3.5rem);line-height:1;margin:0 auto}
 
     /* STORY & GALLERY */
@@ -394,11 +394,17 @@
     .event-card h3::before{content:'✧ ';display:inline-block}
     .event-date{font-family:'Cormorant Garamond',serif;font-size:1.25rem;margin:10px 0}
     .event-date.date-bold{font-weight:700;color:#fff6e5}
-    .event-date.ngunduh-date-highlight{
-      font-size:1.48rem!important;
+    .event-date.ngunduh-date-highlight,
+    #ngunduhDateText{
+      font-size:clamp(1.75rem,6vw,2.2rem)!important;
       font-weight:700!important;
       color:#ffe8b3!important;
       letter-spacing:.02em;
+      line-height:1.25;
+      margin:14px 0 16px;
+    }
+    #ngunduhDateText strong{
+      font-size:inherit!important;
     }
     .event-card .event-date::before{content:'🗓️ ';display:inline-block;margin-right:4px}
     .event-card p{color:#d1c4b2;font-size:.8rem;margin:5px 0}
@@ -640,7 +646,7 @@ dari Bapak Sumardi dan Ibu Mumaetun</p>
             <strong class="couple-full-name" id="brideFullName">Tri Septiyani</strong>
             <h3 class="couple-name" id="brideName">Septi</h3>
             <p class="couple-info" id="brideParents">Putri ke-3
-dari Bapak Sunardi</p>
+dari Bapak Sunardi dan Ibu Robiyah</p>
           </article>
         </div>
       </div>
@@ -723,7 +729,7 @@ dari Bapak Sunardi</p>
             <p class="eyebrow">The Homecoming</p>
             <h3 id="ngunduhTitle">Ngunduh Mantu</h3>
             <div class="ornament">✦</div>
-            <p class="event-date date-bold ngunduh-date-highlight" id="ngunduhDateText"><strong>15 Januari 2027</strong></p>
+            <p class="event-date date-bold ngunduh-date-highlight" id="ngunduhDateText"><strong>18 Januari 2027</strong></p>
             <p id="ngunduhVenue">Kediaman Mempelai Pria</p>
             <p id="ngunduhAddress">Alamat lengkap lokasi ngunduh mantu</p>
             <div class="event-actions">
@@ -895,7 +901,7 @@ dari Bapak Sunardi</p>
           </div>
           <div class="admin-field">
             <label>Keterangan Orang Tua Pria</label>
-            <input type="text" class="admin-input" id="admGroomParents">
+            <textarea class="admin-input" id="admGroomParents" rows="2" placeholder="Putra ke-1&#10;dari Bapak ... dan Ibu ..."></textarea>
           </div>
           <div class="admin-row">
             <div class="admin-field">
@@ -909,7 +915,7 @@ dari Bapak Sunardi</p>
           </div>
           <div class="admin-field">
             <label>Keterangan Orang Tua Wanita</label>
-            <input type="text" class="admin-input" id="admBrideParents">
+            <textarea class="admin-input" id="admBrideParents" rows="2" placeholder="Putri ke-3&#10;dari Bapak ... dan Ibu ..."></textarea>
           </div>
         </div>
 
@@ -1227,7 +1233,7 @@ dari Bapak Sunardi</p>
   <script>
     'use strict';
 
-    const FIREBASE_DB_URL = 'https://message-sa-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const FIREBASE_DB_URL = 'https://wddas-2695c-default-rtdb.asia-southeast1.firebasedatabase.app';
     const ADMIN_PASSWORD = atob('MDMxMzI2');
     let isAdminLoggedIn = sessionStorage.getItem('sa_wedding_admin') === 'true';
 
@@ -1251,7 +1257,7 @@ dari Bapak Sunardi</p>
       bride: {
         name: 'Tri Septiyani',
         shortName: 'Septi',
-        parentsText: 'Putri ke-3\ndari Bapak Sunardi'
+        parentsText: 'Putri ke-3\ndari Bapak Sunardi dan Ibu Robiyah'
       },
       groom: {
         name: 'Setianang Puji Utomo',
@@ -1297,8 +1303,8 @@ dari Bapak Sunardi</p>
       },
       ngunduh: {
         enabled: true,
-        date: '2027-01-15T14:00',
-        dateLabel: '15 Januari 2027',
+        date: '2027-01-18T14:00',
+        dateLabel: '18 Januari 2027',
         venue: 'Kediaman Mempelai Pria',
         address: 'Alamat lengkap lokasi ngunduh mantu',
         mapUrl: 'https://maps.google.com/'
@@ -1723,8 +1729,12 @@ dari Bapak Sunardi</p>
     }
 
     function applyMediaSource(videoEl, sourceEl, customSrc, fallbackSrc) {
-      const targetSrc = cleanVideoSource(customSrc, fallbackSrc);
+      let targetSrc = cleanVideoSource(customSrc, fallbackSrc);
       if (!videoEl || !sourceEl) return;
+      // Pastikan aset hosting lokal dipanggil relatif terhadap folder HTML.
+      if (targetSrc && !/^(?:data:|blob:|https?:|\/)/i.test(String(targetSrc))) {
+        targetSrc = './' + String(targetSrc).replace(/^\.\//, '');
+      }
       ensureLoopingVideo(videoEl);
       if (sourceEl.getAttribute('src') !== targetSrc) {
         sourceEl.setAttribute('src', targetSrc);
@@ -1758,10 +1768,16 @@ dari Bapak Sunardi</p>
 
       setText('brideFullName', b.name);
       setText('brideName', b.shortName);
-      setText('brideParents', b.parentsText || '');
+      // Pastikan keterangan urutan anak dan nama orang tua selalu tampil 2 baris,
+      // termasuk jika konfigurasi lama dari Firebase tersimpan tanpa karakter newline.
+      const formatParentsText = value => String(value || '')
+        .replace(/\\n/g, '\n')
+        .replace(/\s+(?=dari\s+Bapak\b)/i, '\n');
+
+      setMultilineText('brideParents', formatParentsText(b.parentsText));
       setText('groomFullName', g.name);
       setText('groomName', g.shortName);
-      setText('groomParents', g.parentsText || '');
+      setMultilineText('groomParents', formatParentsText(g.parentsText));
 
       if ($('#bridePhoto')) $('#bridePhoto').src = m.bridePhoto || FIXED_ASSETS.bridePhoto;
       if ($('#groomPhoto')) $('#groomPhoto').src = m.groomPhoto || FIXED_ASSETS.groomPhoto;
@@ -2044,13 +2060,19 @@ dari Bapak Sunardi</p>
         status.textContent = 'Mohon lengkapi nama dan konfirmasi kehadiran.';
         return;
       }
-      const pair = `${CONFIG.groom.shortName.toLowerCase()} & ${CONFIG.bride.shortName.toLowerCase()}`;
+      const pair = `${CONFIG.groom.shortName} & ${CONFIG.bride.shortName}`;
       const plainText = [
-        'Hallo pengantin',
-        `Hallo ${pair}`,
+        `Halo ${pair}! 👋`,
+        '',
+        'Aku mau konfirmasi kehadiran nih.',
+        '',
         `Nama: ${name}`,
         `Kehadiran: ${attendance}`,
-        `Jumlah tamu: ${guests} orang`
+        `Jumlah tamu: ${guests} orang`,
+        '',
+        'Semoga acaranya lancar dan menjadi keluarga yang bahagia ya! 🤎',
+        '',
+        'Terima kasih!'
       ].join('\n');
       const number = (CONFIG.waNumber || '').replace(/[^0-9]/g, '');
       if (number) {
@@ -2693,9 +2715,15 @@ dari Bapak Sunardi</p>
       bg.preload = 'metadata';
       bg.setAttribute('aria-hidden', 'true');
       const source = document.createElement('source');
-      source.src = FIXED_ASSETS.opening;
+      source.src = './' + FIXED_ASSETS.sectionBackground;
       source.type = 'video/mp4';
       bg.appendChild(source);
+      // Elemen <source> ditambahkan secara dinamis; panggil load() agar browser
+      // langsung memindai bg.mp4 (tanpa ini beberapa browser tidak memuat video).
+      bg.load();
+      bg.addEventListener('error', () => {
+        console.warn('Video background tidak dapat dimuat. Pastikan bg.mp4 berada satu folder dengan file HTML dan nama file sesuai.');
+      });
 
       $('#mainContent').prepend(bg);
 
