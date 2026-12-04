@@ -230,14 +230,13 @@
       position: relative !important;
       width: min(100vw, calc(100dvh * 9 / 16), var(--mobile-canvas-max-width)) !important;
       margin-left: auto !important; margin-right: auto !important;
-      min-height: 100dvh !important; overflow-y: auto !important; overflow-x: hidden !important;
-      -webkit-overflow-scrolling: touch;
-      background: radial-gradient(circle at top, rgba(197, 164, 109, .12), rgba(23, 19, 15, .98) 55%, #14100d 100%) !important;
+      min-height: 100dvh !important; overflow-x: hidden !important;
+      background: #14100d !important;
       box-shadow: 0 0 50px rgba(0, 0, 0, .75);
       opacity: 0; transform: translateY(22px) scale(.985);
       transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .8s cubic-bezier(.22, 1, .36, 1);
     }
-    #mainContent.visible.reveal-active { opacity: 1; transform: translateY(0) scale(1); }
+    #mainContent.visible.reveal-active { opacity: 1; transform: none !important; }
     #mainContent::-webkit-scrollbar { width: 4px; }
     #mainContent::-webkit-scrollbar-thumb { background: rgba(197, 164, 109, .45); border-radius: 99px; }
 
@@ -252,13 +251,17 @@
     #mainContent > .hero .hero-video, #mainContent > .hero video {
       display: block !important; width: 100% !important; height: 100% !important;
       object-fit: cover !important; object-position: center center !important;
-      opacity: .88; background: #100d0a;
+      opacity: .92; background: #100d0a;
+      transform: translateZ(0); backface-visibility: hidden; -webkit-backface-visibility: hidden;
     }
     #mainContent .shared-section-video-bg {
-      position: sticky !important; top: 0 !important; left: 0 !important; margin: 0 auto !important;
-      width: 100% !important; height: 100dvh !important; object-fit: cover !important; object-position: center center !important;
-      opacity: .48 !important; background: #17130f !important; z-index: 0 !important;
-      pointer-events: none !important; backface-visibility: hidden; margin-bottom: -100dvh !important;
+      position: fixed !important; top: 0 !important; left: 50% !important;
+      transform: translate3d(-50%, 0, 0) !important; margin: 0 !important;
+      width: min(100vw, calc(100dvh * 9 / 16), var(--mobile-canvas-max-width)) !important;
+      height: 100dvh !important; object-fit: cover !important; object-position: center center !important;
+      opacity: .42 !important; background: transparent !important; z-index: 0 !important;
+      pointer-events: none !important; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      will-change: transform;
     }
     #mainContent > .section:not(.hero), #mainContent > .closing, #mainContent > footer {
       position: relative !important; z-index: 1 !important; background: transparent !important;
@@ -267,11 +270,11 @@
       position: relative; isolation: isolate; overflow: hidden;
     }
     #mainContent > .section:not(.hero)::before, #mainContent > .closing::before, .quote-section::before, .story-section::before, .event-section::before, .gift-section::before, #couple::before, #gallery::before, #rsvp::before, #wishes::before, .closing::before {
-      content: ''; position: absolute; inset: 0; background: rgba(15, 12, 10, .56) !important; z-index: 0; pointer-events: none;
+      content: ''; position: absolute; inset: 0; background: rgba(15, 12, 10, .48) !important; z-index: 0; pointer-events: none;
     }
 
     #rsvp { background: var(--rsvp-bg-image) center center / cover no-repeat !important; }
-    #rsvp::before { background: rgba(15, 12, 10, .65) !important; }
+    #rsvp::before { background: rgba(15, 12, 10, .54) !important; }
 
     .quote-section .section-inner, .story-section .section-inner, .event-section .section-inner, .gift-section .section-inner, #couple .section-inner, #gallery .section-inner, #rsvp .section-inner, #wishes .section-inner, .closing .section-inner {
       position: relative; z-index: 1; text-shadow: 0 2px 5px rgba(0, 0, 0, .95);
@@ -334,12 +337,19 @@
     /* Couple */
     #couple .section-title { font-size: clamp(1.35rem, 6.1vw, 1.8rem) !important; line-height: 1.22 !important; }
     .couple-grid { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 28px; }
-    .couple-card { width: 100%; padding: 20px 12px; text-align: center; }
+    .couple-card {
+      width: 100%; padding: 20px 14px; text-align: center;
+      background: rgba(15, 12, 10, .62);
+      border: 1px solid rgba(197, 164, 109, .28);
+      border-radius: 6px;
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
     .portrait { width: min(72%, 245px); aspect-ratio: 3/4; object-fit: contain; object-position: center center; overflow: visible; margin: 0 auto 18px; border: 0; padding: 0; background: transparent; box-shadow: none; }
     .portrait[src=""], .story-card img[src=""], .closing-photo-frame img[src=""] { display: none !important; }
     .couple-full-name { display: block; font-family: Montserrat, sans-serif; font-size: clamp(1.05rem, 3.8vw, 1.3rem); font-weight: 700; color: var(--cream); line-height: 1.45; margin: 0 0 6px; }
     .couple-name { font-family: 'Great Vibes', cursive; font-size: clamp(2.7rem, 8vw, 4rem); font-weight: 400; color: var(--gold); line-height: 1.2; margin: 4px 0 10px; }
-    .couple-info { color: #cfc1ae; font-size: .8rem; margin-top: 8px; line-height: 1.75; white-space: pre-line; }
+    .couple-info { color: #cfc1ae; font-size: .8rem; margin-top: 8px; line-height: 1.85; white-space: pre-line; }
     .couple-joiner {
       display: inline-block !important;
       text-align: center;
@@ -396,7 +406,14 @@
     /* Events & countdown + Moving Icons */
     .countdown-date-banner { margin: 18px auto 4px; font-family: 'Cormorant Garamond', serif; font-size: clamp(1.38rem, 5.5vw, 1.8rem); font-weight: 700; color: #fff5df; letter-spacing: .05em; text-shadow: 0 2px 12px rgba(197, 164, 109, .45); }
     .event-grid { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
-    .event-card { padding: 24px 16px; border: 1px solid rgba(197, 164, 109, .55); background: rgba(255, 255, 255, .02); transition: transform .22s ease; }
+    .event-card {
+      padding: 24px 16px;
+      border: 1px solid rgba(197, 164, 109, .55);
+      background: rgba(15, 12, 10, .68);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: transform .22s ease;
+    }
     .event-card:hover, .bank-card:hover { transform: translateY(-2px); }
     .event-card h3 { font-family: 'Cormorant Garamond', serif; color: var(--gold); font-size: 1.85rem; margin-bottom: 12px; }
     .event-card h3::before {
@@ -483,7 +500,9 @@
       overflow: hidden;
       width: 100% !important; min-width: 0 !important;
       border: 1px solid rgba(197, 164, 109, .55); padding: 20px 16px !important;
-      background: linear-gradient(145deg, rgba(255, 255, 255, .035), rgba(197, 164, 109, .05));
+      background: linear-gradient(145deg, rgba(15, 12, 10, .72), rgba(26, 20, 15, .64));
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       text-align: center !important;
       transition: transform .22s ease, border-color .22s ease;
     }
@@ -552,9 +571,17 @@
       will-change: transform;
       animation: iconBobFloat 2.2s ease-in-out infinite !important;
     }
-    .gift-address { max-width: 620px; margin: 24px auto 0; padding: 20px 15px; border: 1px solid rgba(197, 164, 109, .45); }
-    .gift-address h3 { font-size: 1.45rem !important; }
-    .gift-address p { font-size: .78rem !important; line-height: 1.65 !important; }
+    .gift-address {
+      max-width: 620px;
+      margin: 24px auto 0;
+      padding: 20px 15px;
+      border: 1px solid rgba(197, 164, 109, .5);
+      background: rgba(15, 12, 10, .68);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .gift-address h3 { font-size: 1.45rem !important; text-shadow: 0 2px 8px rgba(0, 0, 0, .95); }
+    .gift-address p { font-size: .78rem !important; line-height: 1.65 !important; text-shadow: 0 2px 8px rgba(0, 0, 0, .95); }
 
     /* Wishes slideshow */
     .wishes-slideshow-box { position: relative; margin-top: 20px; overflow: hidden; }
@@ -572,7 +599,15 @@
     .wishes-slideshow-track.sliding-left .wish-item { transform: translateX(-8px) scale(.992); }
     .wishes-list { display: none; gap: 11px; margin-top: 16px; text-align: left; }
     .wishes-list.show-all { display: grid; }
-    .wish-item { position: relative; border-left: 2px solid var(--gold); background: #211b15; padding: 14px 16px; text-align: left; }
+    .wish-item {
+      position: relative;
+      border-left: 2px solid var(--gold);
+      background: rgba(24, 19, 15, .78);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      padding: 14px 16px;
+      text-align: left;
+    }
     .wish-header-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-right: 54px; }
     .wish-item strong { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; }
     .wish-time { font-size: .65rem; color: #b9aa96; letter-spacing: .04em; white-space: nowrap; }
@@ -585,30 +620,46 @@
     #showAllWishes { margin-top: 14px; }
 
     /* ==========================================================================
-       CLOSING & FOOTER PEPET / MINIM SPACE DI PALING BAWAH
+       CLOSING (FOTOCLOSE.JPG SOLID MENYESUAIKAN FOTO) & FOOTER PEPET
        ========================================================================== */
     #closing {
       min-height: auto !important;
       position: relative;
       display: grid;
       place-items: center;
-      padding: 36px 17px 22px !important;
+      padding: 36px 17px 18px !important;
       margin-bottom: 0 !important;
       text-align: center;
-      background: transparent !important;
+      background-color: #15110e !important;
+      background-image: var(--closing-bg-image) !important;
+      background-size: 100% auto !important;
+      background-position: center center !important;
+      background-repeat: no-repeat !important;
     }
-    .closing::after { content: ''; position: absolute; inset: 0; background: var(--closing-bg-image) center center / cover no-repeat; z-index: -1; pointer-events: none; }
-    .closing-photo-frame { width: fit-content !important; max-width: min(74vw, 255px) !important; margin: 16px auto; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+    #closing.has-closing-bg {
+      background-size: contain !important;
+      background-position: center center !important;
+      background-repeat: no-repeat !important;
+    }
+    #closing::before {
+      display: none !important;
+      content: none !important;
+    }
+    .closing::after {
+      display: none !important;
+      content: none !important;
+    }
+    .closing-photo-frame { width: fit-content !important; max-width: min(74vw, 255px) !important; margin: 14px auto; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
     .closing-photo-frame img { display: block; width: 100% !important; height: auto !important; max-height: 56svh !important; aspect-ratio: auto !important; object-fit: contain !important; object-position: center center !important; border: 0 !important; filter: drop-shadow(0 12px 28px rgba(0, 0, 0, .65)); }
-    #closing h2, #closingNames { color: var(--gold); font-family: 'Great Vibes', cursive; font-size: clamp(2.45rem, 10vw, 3.15rem) !important; font-weight: 400; line-height: 1.08 !important; margin: 12px auto !important; overflow-wrap: anywhere !important; }
-    #closing p { max-width: 600px; margin: 0 auto; color: #e0d5c5; font-size: .76rem !important; line-height: 1.7 !important; }
+    #closing h2, #closingNames { color: var(--gold); font-family: 'Great Vibes', cursive; font-size: clamp(2.45rem, 10vw, 3.15rem) !important; font-weight: 400; line-height: 1.08 !important; margin: 10px auto !important; overflow-wrap: anywhere !important; }
+    #closing p { max-width: 600px; margin: 0 auto; color: #fff8eb; font-size: .76rem !important; line-height: 1.65 !important; text-shadow: 0 2px 10px rgba(0, 0, 0, .98), 0 1px 3px rgba(0, 0, 0, .98); }
 
     #mainContent > footer {
-      padding: 8px 10px 10px !important;
+      padding: 6px 8px 10px !important;
       margin: 0 !important;
       min-height: 0 !important;
       text-align: center;
-      line-height: 1.2 !important;
+      line-height: 1.15 !important;
       font-size: .5rem !important;
       letter-spacing: .04em !important;
       background: rgba(10, 9, 8, .92) !important;
@@ -617,7 +668,7 @@
       text-shadow: 0 1px 3px rgba(0, 0, 0, .98) !important;
     }
     #mainContent > footer span { color: #fff2d9 !important; }
-    .admin-trigger-wrap { margin-top: 4px; display: flex; justify-content: center; align-items: center; gap: 5px; }
+    .admin-trigger-wrap { margin-top: 3px; display: flex; justify-content: center; align-items: center; gap: 5px; }
     .admin-trigger-btn { background: rgba(197, 164, 109, .14); border: 1px solid rgba(197, 164, 109, .42); color: var(--gold); padding: 2px 7px; border-radius: 999px; font-size: .46rem; letter-spacing: .04em; line-height: 1.1; text-transform: uppercase; transition: .2s; }
     .admin-trigger-btn:hover { background: var(--gold); color: var(--black); }
 
@@ -769,7 +820,7 @@
 
   <!-- Cover section -->
   <section id="cover" aria-label="Sampul undangan">
-    <img class="cover-photo" id="coverPhoto" src="" alt="Sampul Undangan A&amp;S" decoding="async" fetchpriority="high">
+    <img class="cover-photo" id="coverPhoto" src="cover.jpg" alt="Sampul Undangan A&amp;S" decoding="async" fetchpriority="high">
     <div class="cover-frame">
       <div class="cover-top-brand" id="coverTopBrand">
         <span class="cover-brand-eyebrow">Wedding Invitation</span>
@@ -785,14 +836,14 @@
   <!-- Main invitation container -->
   <main id="mainContent">
     <!-- Shared sticky background video element -->
-    <video class="shared-section-video-bg" id="sharedSectionBackground" autoplay muted loop playsinline preload="metadata">
-      <source id="bgVideoSource" src="" type="video/mp4">
+    <video class="shared-section-video-bg" id="sharedSectionBackground" src="bg.mp4" autoplay muted loop playsinline preload="auto">
+      <source id="bgVideoSource" src="bg.mp4" type="video/mp4">
     </video>
 
     <!-- Opening hero video -->
     <section class="hero" id="home">
-      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata">
-        <source id="openingVideoSource" src="" type="video/mp4">
+      <video class="hero-video" id="heroVideo" src="video1.mp4" autoplay muted loop playsinline preload="auto">
+        <source id="openingVideoSource" src="video1.mp4" type="video/mp4">
       </video>
     </section>
 
@@ -818,19 +869,19 @@
         </div>
         <div class="couple-grid">
           <article class="couple-card">
-            <img class="portrait" id="groomPhoto" src="" alt="Foto mempelai pria" loading="lazy" decoding="async">
+            <img class="portrait" id="groomPhoto" src="Pria.png" alt="Foto mempelai pria" loading="lazy" decoding="async">
             <strong class="couple-full-name" id="groomFullName">Setianang Puji Utomo</strong>
             <h3 class="couple-name" id="groomName">Anang</h3>
-            <p class="couple-info" id="groomParents">Putra ke-1
-dari Bapak Sumardi dan Ibu Mumaetun</p>
+            <p class="couple-info" id="groomParents">Putra Ke-1
+Bapak Sumardi &amp; Ibu Mumaetun</p>
           </article>
           <div class="couple-joiner" aria-label="dan">&amp;</div>
           <article class="couple-card">
-            <img class="portrait" id="bridePhoto" src="" alt="Foto mempelai wanita" loading="lazy" decoding="async">
+            <img class="portrait" id="bridePhoto" src="Wanita.png" alt="Foto mempelai wanita" loading="lazy" decoding="async">
             <strong class="couple-full-name" id="brideFullName">Tri Septiyani</strong>
             <h3 class="couple-name" id="brideName">Septi</h3>
-            <p class="couple-info" id="brideParents">Putri ke-3
-dari Bapak Sunardi</p>
+            <p class="couple-info" id="brideParents">Putri Ke-3
+Bapak Sunardi &amp; Ibu Robiyah</p>
           </article>
         </div>
       </div>
@@ -845,9 +896,9 @@ dari Bapak Sunardi</p>
           <p class="section-desc" id="storySubtitle">Setiap kisah memiliki awal yang indah. Inilah perjalanan yang membawa kami sampai pada hari istimewa ini.</p>
         </div>
         <div class="story-grid" id="storyGrid">
-          <article class="story-card"><img class="story-lightbox-trigger" id="storyImg0" src="" alt="Momen kebersamaan pertama" loading="lazy" decoding="async"></article>
-          <article class="story-card"><img class="story-lightbox-trigger" id="storyImg1" src="" alt="Momen kebersamaan kedua" loading="lazy" decoding="async"></article>
-          <article class="story-card"><img class="story-lightbox-trigger" id="storyImg2" src="" alt="Momen kebersamaan ketiga" loading="lazy" decoding="async"></article>
+          <article class="story-card"><img class="story-lightbox-trigger" id="storyImg0" src="cerita1.jpg" alt="Momen kebersamaan pertama" loading="lazy" decoding="async"></article>
+          <article class="story-card"><img class="story-lightbox-trigger" id="storyImg1" src="cerita2.jpg" alt="Momen kebersamaan kedua" loading="lazy" decoding="async"></article>
+          <article class="story-card"><img class="story-lightbox-trigger" id="storyImg2" src="cerita3.jpg" alt="Momen kebersamaan ketiga" loading="lazy" decoding="async"></article>
         </div>
         <p class="story-long-text" id="storyLongText">Tidak ada pertemuan yang benar-benar kebetulan. Kami percaya, setiap langkah dan cerita telah membawa kami menuju hari ini. Dari dua perjalanan yang berbeda, Allah mempertemukan kami untuk saling mengenal, belajar, tumbuh, dan akhirnya memilih berjalan bersama. Semoga awal ini menjadi perjalanan penuh cinta, kesabaran, keberkahan, dan doa hingga selamanya.</p>
       </div>
@@ -1020,7 +1071,7 @@ dari Bapak Sunardi</p>
       <div class="section-inner reveal-item">
         <p class="eyebrow" id="closingEyebrow">Forever Begins Here</p>
         <figure class="closing-photo-frame">
-          <img id="closingPhoto" src="" alt="Foto penutup pengantin" loading="lazy" decoding="async">
+          <img id="closingPhoto" src="close.jpg" alt="Foto penutup pengantin" loading="lazy" decoding="async">
         </figure>
         <h2 id="closingNames">Anang &amp; Septi</h2>
         <p id="closingMessage1">Terima kasih telah menjadi bagian dari cerita kami. Kehadiran, doa, dan restu yang Anda berikan adalah kebahagiaan yang begitu berarti bagi kami. Semoga Allah senantiasa melimpahkan keberkahan, menjaga langkah kita dalam kebaikan, dan mempertemukan kita kembali dalam kebahagiaan.</p>
@@ -1417,7 +1468,7 @@ dari Bapak Sunardi</p>
     <button id="closeToast" type="button" aria-label="Tutup notifikasi">×</button>
   </div>
 
-  <audio id="weddingMusic" src="" loop preload="auto"></audio>
+  <audio id="weddingMusic" src="music.mp3" autoplay loop preload="auto"></audio>
   <button class="music-toggle is-paused" id="musicToggle" type="button" aria-label="Putar atau jeda musik latar" title="Musik Latar"><span class="music-note-glyph" aria-hidden="true">♫</span></button>
   <button class="back-top" id="backTop" type="button" aria-label="Kembali ke atas">↑</button>
 
@@ -1433,7 +1484,7 @@ dari Bapak Sunardi</p>
     const MAPS_AKAD_RESEPSI = 'https://maps.app.goo.gl/KYdAduQLdMbiKBDj7';
     const MAPS_NGUNDUH_MANTU = 'https://maps.app.goo.gl/sZYPsot4GTTXLbnu9';
 
-    // Asset file names preserved while initial values start empty ('')
+    // Asset file names & default local paths inside the same folder
     const ASSET_NAMES = {
       cover: 'cover.jpg',
       opening: 'video1.mp4',
@@ -1451,31 +1502,36 @@ dari Bapak Sunardi</p>
     };
 
     const FIXED_ASSETS = {
-      cover: '',
-      opening: '',
-      sectionBackground: '',
-      rsvpBackground: '',
-      music: '',
-      bridePhoto: '',
-      groomPhoto: '',
-      storyPhotos: ['', '', ''],
-      galleryPattern: '',
-      closingPhoto: '',
-      closingBackground: '',
+      cover: 'cover.jpg',
+      opening: 'video1.mp4',
+      sectionBackground: 'bg.mp4',
+      rsvpBackground: 'rsvp.jpg',
+      music: 'music.mp3',
+      bridePhoto: 'Wanita.png',
+      groomPhoto: 'Pria.png',
+      storyPhotos: ['cerita1.jpg', 'cerita2.jpg', 'cerita3.jpg'],
+      galleryPattern: 'FOTO ({n}).jpg',
+      closingPhoto: 'close.jpg',
+      closingBackground: 'fotoclose.jpg',
       galleryCount: ASSET_NAMES.galleryCount,
       previewCount: ASSET_NAMES.previewCount
     };
+
+    const DEFAULT_GALLERY_FILES = Array.from(
+      { length: FIXED_ASSETS.galleryCount },
+      (_, i) => `FOTO (${i + 1}).jpg`
+    );
 
     const DEFAULT_CONFIG = {
       bride: {
         name: 'Tri Septiyani',
         shortName: 'Septi',
-        parentsText: 'Putri ke-3\ndari Bapak Sunardi'
+        parentsText: 'Putri Ke-3\nBapak Sunardi & Ibu Robiyah'
       },
       groom: {
         name: 'Setianang Puji Utomo',
         shortName: 'Anang',
-        parentsText: 'Putra ke-1\ndari Bapak Sumardi dan Ibu Mumaetun'
+        parentsText: 'Putra Ke-1\nBapak Sumardi & Ibu Mumaetun'
       },
       texts: {
         coupleGreeting: 'Assalamu’alaikum\nWarahmatullahi Wabarakatuh',
@@ -1488,17 +1544,17 @@ dari Bapak Sunardi</p>
         footerCredit: 'Founded By A&S'
       },
       media: {
-        bridePhoto: '',
-        groomPhoto: '',
-        storyPhotos: ['', '', ''],
-        galleryPhotos: Array(15).fill(''),
-        rsvpBackground: '',
-        closingPhoto: '',
-        closingBackground: '',
-        coverPhoto: '',
-        openingVideo: '',
-        bgVideo: '',
-        musicAudio: ''
+        bridePhoto: 'Wanita.png',
+        groomPhoto: 'Pria.png',
+        storyPhotos: ['cerita1.jpg', 'cerita2.jpg', 'cerita3.jpg'],
+        galleryPhotos: [...DEFAULT_GALLERY_FILES],
+        rsvpBackground: 'rsvp.jpg',
+        closingPhoto: 'close.jpg',
+        closingBackground: 'fotoclose.jpg',
+        coverPhoto: 'cover.jpg',
+        openingVideo: 'video1.mp4',
+        bgVideo: 'bg.mp4',
+        musicAudio: 'music.mp3'
       },
       akad: {
         date: '2027-01-15T08:00',
@@ -1556,6 +1612,18 @@ dari Bapak Sunardi</p>
       const e = document.getElementById(id);
       if (!e) return;
       e.innerHTML = `<strong>${escapeHTML(value || '')}</strong>`;
+    }
+    function formatParentsLineBreaks(value) {
+      const raw = String(value || '').trim();
+      if (!raw) return '';
+      if (raw.includes('\n')) return raw;
+      return raw
+        .replace(/\b(Putra|Putri)\s*(ke-?\s*\d+)\s+(dari\s+Bapak|Bapak)/i, (_, gel, ke, bpk) => {
+          const cleanKe = ke.replace(/\s+/g, '');
+          const cleanBpk = bpk.replace(/^dari\s+/i, '');
+          return `${gel} ${cleanKe}\n${cleanBpk}`;
+        })
+        .replace(/\s+dan\s+(Ibu\s+)/i, ' & $1');
     }
     function setMultilineText(id, value) {
       const e = document.getElementById(id);
@@ -1690,7 +1758,7 @@ dari Bapak Sunardi</p>
               ctx.drawImage(img, 0, 0, w, h);
               const outType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
               const dataUrl = outType === 'image/png' ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality);
-              resolve({ dataUrl, label: file.name });
+              resolve({ dataUrl, label: file.name, width: w, height: h });
             };
             img.onerror = () => resolve({ dataUrl: ev.target.result, label: file.name });
             img.src = ev.target.result;
@@ -1710,9 +1778,24 @@ dari Bapak Sunardi</p>
       });
     }
 
+    function resolveAssetUrl(value, fallbackSrc) {
+      const raw = (value !== undefined && value !== null && String(value).trim() !== '')
+        ? String(value).trim()
+        : (fallbackSrc || '');
+      if (!raw) return '';
+      if (/^(data:|blob:|https?:\/\/|\/)/i.test(raw)) return raw;
+      return encodeURI(raw);
+    }
+
+    function pickNonEmptyMedia(remoteVal, fallbackVal) {
+      if (typeof remoteVal === 'string' && remoteVal.trim() !== '') {
+        return remoteVal.trim();
+      }
+      return fallbackVal;
+    }
+
     function cleanVideoSource(value, fallbackSrc) {
-      if (!value || /^data:video\//i.test(String(value))) return fallbackSrc || '';
-      return value;
+      return resolveAssetUrl(value, fallbackSrc);
     }
 
     let sseDebounceTimer = null;
@@ -1730,6 +1813,9 @@ dari Bapak Sunardi</p>
       const remoteAkad = remote.akad || {};
       const remoteResepsi = remote.resepsi || {};
       const remoteNgunduh = remote.ngunduh || {};
+      const remoteMedia = remote.media || {};
+      const remoteBride = remote.bride || {};
+      const remoteGroom = remote.groom || {};
 
       // Prioritaskan 18 Januari 2027 jika remote belum diperbarui secara eksplisit setelah versi ini
       const hasCustomNgunduh = Boolean(remoteNgunduh.explicitlyUpdated20270118);
@@ -1740,23 +1826,48 @@ dari Bapak Sunardi</p>
         ? remoteNgunduh.dateLabel
         : DEFAULT_CONFIG.ngunduh.dateLabel;
 
+      const mergedStoryPhotos = DEFAULT_CONFIG.media.storyPhotos.map((defSrc, idx) =>
+        pickNonEmptyMedia(Array.isArray(remoteMedia.storyPhotos) ? remoteMedia.storyPhotos[idx] : '', defSrc)
+      );
+
+      const mergedGalleryPhotos = DEFAULT_GALLERY_FILES.map((defSrc, idx) =>
+        pickNonEmptyMedia(Array.isArray(remoteMedia.galleryPhotos) ? remoteMedia.galleryPhotos[idx] : '', defSrc)
+      );
+
+      const formattedBrideParents = remoteBride.parentsText
+        ? formatParentsLineBreaks(remoteBride.parentsText)
+        : DEFAULT_CONFIG.bride.parentsText;
+
+      const formattedGroomParents = remoteGroom.parentsText
+        ? formatParentsLineBreaks(remoteGroom.parentsText)
+        : DEFAULT_CONFIG.groom.parentsText;
+
       CONFIG = {
         ...DEFAULT_CONFIG,
         ...remote,
-        bride: { ...DEFAULT_CONFIG.bride, ...(remote.bride || {}) },
-        groom: { ...DEFAULT_CONFIG.groom, ...(remote.groom || {}) },
+        bride: {
+          ...DEFAULT_CONFIG.bride,
+          ...remoteBride,
+          parentsText: formattedBrideParents
+        },
+        groom: {
+          ...DEFAULT_CONFIG.groom,
+          ...remoteGroom,
+          parentsText: formattedGroomParents
+        },
         texts: { ...DEFAULT_CONFIG.texts, ...(remote.texts || {}) },
         media: {
-          ...DEFAULT_CONFIG.media,
-          ...(remote.media || {}),
-          openingVideo: cleanVideoSource(remote.media?.openingVideo, ''),
-          bgVideo: cleanVideoSource(remote.media?.bgVideo, ''),
-          storyPhotos: Array.isArray(remote.media?.storyPhotos)
-            ? [...remote.media.storyPhotos, '', '', ''].slice(0, 3)
-            : [...DEFAULT_CONFIG.media.storyPhotos],
-          galleryPhotos: Array.isArray(remote.media?.galleryPhotos)
-            ? [...remote.media.galleryPhotos, ...Array(15).fill('')].slice(0, 15)
-            : [...DEFAULT_CONFIG.media.galleryPhotos]
+          bridePhoto: pickNonEmptyMedia(remoteMedia.bridePhoto, DEFAULT_CONFIG.media.bridePhoto),
+          groomPhoto: pickNonEmptyMedia(remoteMedia.groomPhoto, DEFAULT_CONFIG.media.groomPhoto),
+          storyPhotos: mergedStoryPhotos,
+          galleryPhotos: mergedGalleryPhotos,
+          rsvpBackground: pickNonEmptyMedia(remoteMedia.rsvpBackground, DEFAULT_CONFIG.media.rsvpBackground),
+          closingPhoto: pickNonEmptyMedia(remoteMedia.closingPhoto, DEFAULT_CONFIG.media.closingPhoto),
+          closingBackground: pickNonEmptyMedia(remoteMedia.closingBackground, DEFAULT_CONFIG.media.closingBackground),
+          coverPhoto: pickNonEmptyMedia(remoteMedia.coverPhoto, DEFAULT_CONFIG.media.coverPhoto),
+          openingVideo: pickNonEmptyMedia(remoteMedia.openingVideo, DEFAULT_CONFIG.media.openingVideo),
+          bgVideo: pickNonEmptyMedia(remoteMedia.bgVideo, DEFAULT_CONFIG.media.bgVideo),
+          musicAudio: pickNonEmptyMedia(remoteMedia.musicAudio, DEFAULT_CONFIG.media.musicAudio)
         },
         akad: {
           ...DEFAULT_CONFIG.akad,
@@ -1928,7 +2039,10 @@ dari Bapak Sunardi</p>
     }
 
     function shouldVideoPlayNow(videoEl) {
-      if (!videoEl || document.hidden || !videoEl.currentSrc) return false;
+      if (!videoEl || document.hidden) return false;
+      const activeSrc = videoEl.currentSrc || videoEl.getAttribute('src') || videoEl.querySelector('source')?.getAttribute('src');
+      if (!activeSrc) return false;
+
       const cover = $('#cover');
       const coverOpen = cover && !cover.classList.contains('closed');
       if (coverOpen) return false;
@@ -1963,7 +2077,7 @@ dari Bapak Sunardi</p>
       videoEl.muted = true;
       videoEl.defaultMuted = true;
       videoEl.playsInline = true;
-      videoEl.preload = 'metadata';
+      videoEl.preload = 'auto';
       videoEl.setAttribute('loop', '');
       videoEl.setAttribute('muted', '');
       videoEl.setAttribute('playsinline', '');
@@ -1972,8 +2086,21 @@ dari Bapak Sunardi</p>
       if (!videoEl.dataset.loopGuardAttached) {
         videoEl.dataset.loopGuardAttached = 'true';
         videoEl.addEventListener('ended', () => {
-          try { videoEl.currentTime = 0; } catch (e) {}
-          if (shouldVideoPlayNow(videoEl)) videoEl.play().catch(() => {});
+          try {
+            if (Number.isFinite(videoEl.duration) && videoEl.duration > 0.1) {
+              videoEl.currentTime = 0.01;
+            } else {
+              videoEl.currentTime = 0;
+            }
+          } catch (e) {}
+          if (shouldVideoPlayNow(videoEl) && videoEl.paused) {
+            videoEl.play().catch(() => {});
+          }
+        });
+        videoEl.addEventListener('loadeddata', () => {
+          if (shouldVideoPlayNow(videoEl) && videoEl.paused) {
+            videoEl.play().catch(() => {});
+          }
         });
       }
     }
@@ -1982,23 +2109,60 @@ dari Bapak Sunardi</p>
       const targetSrc = cleanVideoSource(customSrc, fallbackSrc || '');
       if (!videoEl || !sourceEl) return;
       ensureLoopingVideo(videoEl);
-      if (sourceEl.getAttribute('src') !== targetSrc) {
+
+      const currentVideoSrc = videoEl.getAttribute('src') || '';
+      const currentSourceSrc = sourceEl.getAttribute('src') || '';
+
+      if (currentVideoSrc !== targetSrc || currentSourceSrc !== targetSrc) {
         sourceEl.setAttribute('src', targetSrc);
         if (targetSrc) {
+          videoEl.setAttribute('src', targetSrc);
           videoEl.load();
+          if (shouldVideoPlayNow(videoEl)) {
+            videoEl.play().catch(() => {});
+          }
         } else {
           videoEl.pause();
           videoEl.removeAttribute('src');
         }
+      } else if (targetSrc && shouldVideoPlayNow(videoEl) && videoEl.paused) {
+        videoEl.play().catch(() => {});
       }
     }
 
-    function setImageSrcOrEmpty(imgEl, src) {
+    function setImageSrcOrEmpty(imgEl, src, fallbackSrc = '') {
       if (!imgEl) return;
-      const clean = src || '';
-      if (imgEl.getAttribute('src') !== clean) {
-        imgEl.setAttribute('src', clean);
+      const resolved = resolveAssetUrl(src, fallbackSrc);
+      if (imgEl.getAttribute('src') !== resolved) {
+        imgEl.setAttribute('src', resolved);
       }
+    }
+
+    function applyClosingBackgroundLayout(resolvedUrl) {
+      const closingEl = $('#closing');
+      if (!closingEl) return;
+      if (!resolvedUrl) {
+        closingEl.classList.remove('has-closing-bg');
+        document.documentElement.style.setProperty('--closing-bg-image', 'none');
+        closingEl.style.backgroundSize = '100% auto';
+        closingEl.style.aspectRatio = '';
+        return;
+      }
+
+      document.documentElement.style.setProperty('--closing-bg-image', `url("${resolvedUrl}")`);
+      closingEl.classList.add('has-closing-bg');
+
+      const probe = new Image();
+      probe.onload = () => {
+        if (probe.naturalWidth > 0 && probe.naturalHeight > 0) {
+          const ratio = probe.naturalWidth / probe.naturalHeight;
+          closingEl.style.aspectRatio = `${probe.naturalWidth} / ${probe.naturalHeight}`;
+          closingEl.style.backgroundSize = ratio < 1 ? '100% 100%' : '100% auto';
+          closingEl.style.backgroundPosition = 'center center';
+          closingEl.style.backgroundRepeat = 'no-repeat';
+        }
+      };
+      probe.src = resolvedUrl;
     }
 
     function renderAllDynamicContent() {
@@ -2027,34 +2191,38 @@ dari Bapak Sunardi</p>
 
       setText('brideFullName', b.name);
       setText('brideName', b.shortName);
-      setText('brideParents', b.parentsText || '');
+      setMultilineText('brideParents', formatParentsLineBreaks(b.parentsText || ''));
       setText('groomFullName', g.name);
       setText('groomName', g.shortName);
-      setText('groomParents', g.parentsText || '');
+      setMultilineText('groomParents', formatParentsLineBreaks(g.parentsText || ''));
 
-      setImageSrcOrEmpty($('#bridePhoto'), m.bridePhoto || '');
-      setImageSrcOrEmpty($('#groomPhoto'), m.groomPhoto || '');
+      setImageSrcOrEmpty($('#bridePhoto'), m.bridePhoto, DEFAULT_CONFIG.media.bridePhoto);
+      setImageSrcOrEmpty($('#groomPhoto'), m.groomPhoto, DEFAULT_CONFIG.media.groomPhoto);
 
+      const rsvpBgResolved = resolveAssetUrl(m.rsvpBackground, DEFAULT_CONFIG.media.rsvpBackground);
       document.documentElement.style.setProperty(
         '--rsvp-bg-image',
-        m.rsvpBackground ? `url('${m.rsvpBackground}')` : 'none'
+        rsvpBgResolved ? `url('${rsvpBgResolved}')` : 'none'
       );
-      setImageSrcOrEmpty($('#closingPhoto'), m.closingPhoto || '');
-      document.documentElement.style.setProperty(
-        '--closing-bg-image',
-        m.closingBackground ? `url('${m.closingBackground}')` : 'none'
-      );
+
+      setImageSrcOrEmpty($('#closingPhoto'), m.closingPhoto, DEFAULT_CONFIG.media.closingPhoto);
+      const closingBgResolved = resolveAssetUrl(m.closingBackground, DEFAULT_CONFIG.media.closingBackground);
+      applyClosingBackgroundLayout(closingBgResolved);
 
       for (let i = 0; i < 3; i++) {
-        setImageSrcOrEmpty($(`#storyImg${i}`), (m.storyPhotos && m.storyPhotos[i]) || '');
+        setImageSrcOrEmpty(
+          $(`#storyImg${i}`),
+          m.storyPhotos && m.storyPhotos[i],
+          DEFAULT_CONFIG.media.storyPhotos[i]
+        );
       }
 
-      setImageSrcOrEmpty($('#coverPhoto'), m.coverPhoto || '');
-      applyMediaSource($('#heroVideo'), $('#openingVideoSource'), m.openingVideo, '');
-      applyMediaSource($('#sharedSectionBackground'), $('#bgVideoSource'), m.bgVideo, '');
+      setImageSrcOrEmpty($('#coverPhoto'), m.coverPhoto, DEFAULT_CONFIG.media.coverPhoto);
+      applyMediaSource($('#heroVideo'), $('#openingVideoSource'), m.openingVideo, DEFAULT_CONFIG.media.openingVideo);
+      applyMediaSource($('#sharedSectionBackground'), $('#bgVideoSource'), m.bgVideo, DEFAULT_CONFIG.media.bgVideo);
 
       const audioEl = $('#weddingMusic');
-      const targetMusic = m.musicAudio || '';
+      const targetMusic = resolveAssetUrl(m.musicAudio, DEFAULT_CONFIG.media.musicAudio);
       if (audioEl && audioEl.getAttribute('src') !== targetMusic) {
         const wasPlaying = isMusicPlayingNow();
         audioEl.setAttribute('src', targetMusic);
@@ -2135,7 +2303,8 @@ dari Bapak Sunardi</p>
       const m = CONFIG.media || DEFAULT_CONFIG.media;
       const list = [];
       for (let i = 0; i < FIXED_ASSETS.galleryCount; i++) {
-        list.push((m.galleryPhotos && m.galleryPhotos[i]) || '');
+        const rawSrc = (m.galleryPhotos && m.galleryPhotos[i]) || DEFAULT_GALLERY_FILES[i];
+        list.push(resolveAssetUrl(rawSrc, DEFAULT_GALLERY_FILES[i]));
       }
       return list;
     }
@@ -2143,7 +2312,8 @@ dari Bapak Sunardi</p>
     function getLightboxItems() {
       const items = [];
       for (let i = 0; i < 3; i++) {
-        const sSrc = (CONFIG.media && CONFIG.media.storyPhotos && CONFIG.media.storyPhotos[i]) || '';
+        const rawStory = (CONFIG.media && CONFIG.media.storyPhotos && CONFIG.media.storyPhotos[i]) || DEFAULT_CONFIG.media.storyPhotos[i];
+        const sSrc = resolveAssetUrl(rawStory, DEFAULT_CONFIG.media.storyPhotos[i]);
         if (sSrc) items.push({ src: sSrc, alt: `Momen kebersamaan ${i + 1}` });
       }
       getGalleryPhotoSources().forEach((src, idx) => {
@@ -2158,9 +2328,10 @@ dari Bapak Sunardi</p>
       const cards = Array.from(storyGrid.querySelectorAll('.story-card'));
       cards.forEach((card, idx) => {
         const img = card.querySelector('img');
-        const src = (CONFIG.media && CONFIG.media.storyPhotos && CONFIG.media.storyPhotos[idx]) || '';
+        const rawSrc = (CONFIG.media && CONFIG.media.storyPhotos && CONFIG.media.storyPhotos[idx]) || DEFAULT_CONFIG.media.storyPhotos[idx];
+        const src = resolveAssetUrl(rawSrc, DEFAULT_CONFIG.media.storyPhotos[idx]);
         if (img) {
-          setImageSrcOrEmpty(img, src);
+          setImageSrcOrEmpty(img, src, DEFAULT_CONFIG.media.storyPhotos[idx]);
           img.alt = `Momen kebersamaan ${idx + 1}`;
         }
         card.hidden = !src;
@@ -2250,6 +2421,14 @@ dari Bapak Sunardi</p>
           observeRevealItems();
           startBottomWishBubbleTicker();
           attemptAutoplayMusic(true);
+
+          ['#heroVideo', '#sharedSectionBackground'].forEach(sel => {
+            const vid = $(sel);
+            if (vid) {
+              ensureLoopingVideo(vid);
+              vid.play().catch(() => {});
+            }
+          });
           syncAllVideoPlayback();
         }, 380);
       }
@@ -2526,12 +2705,11 @@ dari Bapak Sunardi</p>
     let isSynthPlaying = false;
     let synthStepIndex = 0;
 
-    // Pola melodi piano/akustik lembut bernuansa pernikahan (frekuensi Hz)
     const WEDDING_MELODY_NOTES = [
-      261.63, 329.63, 392.00, 493.88, // Cmaj7
-      440.00, 392.00, 329.63, 293.66, // Am7 -> G -> Dm
-      261.63, 329.63, 392.00, 523.25, // C5
-      493.88, 440.00, 392.00, 329.63  // B4 -> A4 -> G4 -> E4
+      261.63, 329.63, 392.00, 493.88,
+      440.00, 392.00, 329.63, 293.66,
+      261.63, 329.63, 392.00, 523.25,
+      493.88, 440.00, 392.00, 329.63
     ];
 
     function isMusicPlayingNow() {
@@ -2653,12 +2831,16 @@ dari Bapak Sunardi</p>
           updateMusicToggleVisual(true);
           return true;
         } catch (err) {
+          if (audioEl.error && (forceStart || hasUserInteractedForAudio)) {
+            const started = startSynthMelody();
+            updateMusicToggleVisual(started);
+            return started;
+          }
           updateMusicToggleVisual(false);
           return false;
         }
       }
 
-      // Jika belum ada file audio yang diunggah, gunakan melodi lembut Web Audio API
       if (forceStart || hasUserInteractedForAudio) {
         const started = startSynthMelody();
         if (started && synthAudioCtx && synthMasterGain) {
@@ -2670,7 +2852,6 @@ dari Bapak Sunardi</p>
         return started;
       }
 
-      // Coba langsung mulai synth context jika browser mengizinkan autoplay tanpa interaksi
       const ctx = ensureSynthContext();
       if (ctx && ctx.state === 'running') {
         return startSynthMelody();
@@ -2796,7 +2977,8 @@ dari Bapak Sunardi</p>
       if (!grid) return;
       grid.innerHTML = '';
       for (let i = 0; i < FIXED_ASSETS.galleryCount; i++) {
-        const src = (draftMedia.galleryPhotos && draftMedia.galleryPhotos[i]) || '';
+        const rawSrc = (draftMedia.galleryPhotos && draftMedia.galleryPhotos[i]) || DEFAULT_GALLERY_FILES[i];
+        const src = resolveAssetUrl(rawSrc, DEFAULT_GALLERY_FILES[i]);
         const box = document.createElement('div');
         box.className = 'gallery-slot-box';
         box.innerHTML = `
@@ -2812,9 +2994,10 @@ dari Bapak Sunardi</p>
       const setThumbAndStatus = (thumbId, statusId, val, defaultName) => {
         const thumb = $(`#${thumbId}`);
         const st = $(`#${statusId}`);
-        if (thumb) setImageSrcOrEmpty(thumb, val || '');
+        const resolved = resolveAssetUrl(val, defaultName);
+        if (thumb) setImageSrcOrEmpty(thumb, resolved, defaultName);
         if (st) {
-          if (!val) st.textContent = `${defaultName} (kosong)`;
+          if (!val || val === defaultName) st.textContent = `${defaultName} (aset folder)`;
           else if (val.startsWith('data:')) st.textContent = `${defaultName} · File terunggah`;
           else st.textContent = val;
         }
@@ -2833,7 +3016,7 @@ dari Bapak Sunardi</p>
       const setNonImgStatus = (id, val, defaultName) => {
         const el = $(`#${id}`);
         if (!el) return;
-        if (!val) el.textContent = `${defaultName} (kosong)`;
+        if (!val || val === defaultName) el.textContent = `${defaultName} (aset folder)`;
         else if (val.startsWith('data:')) el.textContent = `${defaultName} · File terunggah`;
         else el.textContent = val;
       };
@@ -2852,10 +3035,10 @@ dari Bapak Sunardi</p>
       $('#admCoupleIntro').value = t.coupleIntro || '';
       $('#admGroomFull').value = CONFIG.groom.name || '';
       $('#admGroomShort').value = CONFIG.groom.shortName || '';
-      $('#admGroomParents').value = CONFIG.groom.parentsText || '';
+      $('#admGroomParents').value = formatParentsLineBreaks(CONFIG.groom.parentsText || '');
       $('#admBrideFull').value = CONFIG.bride.name || '';
       $('#admBrideShort').value = CONFIG.bride.shortName || '';
-      $('#admBrideParents').value = CONFIG.bride.parentsText || '';
+      $('#admBrideParents').value = formatParentsLineBreaks(CONFIG.bride.parentsText || '');
 
       $('#admQuoteTranslation').value = t.quoteTranslation || '';
       $('#admQuoteSource').value = t.quoteSource || '';
@@ -2947,6 +3130,7 @@ dari Bapak Sunardi</p>
           draftMedia.rsvpBackground = dataUrl;
         } else if (activeMediaTarget === 'closingBg') {
           draftMedia.closingBackground = dataUrl;
+          applyClosingBackgroundLayout(dataUrl);
         } else {
           draftMedia[activeMediaTarget] = dataUrl;
         }
@@ -2993,12 +3177,12 @@ dari Bapak Sunardi</p>
         bride: {
           name: $('#admBrideFull').value.trim() || DEFAULT_CONFIG.bride.name,
           shortName: $('#admBrideShort').value.trim() || DEFAULT_CONFIG.bride.shortName,
-          parentsText: $('#admBrideParents').value
+          parentsText: formatParentsLineBreaks($('#admBrideParents').value)
         },
         groom: {
           name: $('#admGroomFull').value.trim() || DEFAULT_CONFIG.groom.name,
           shortName: $('#admGroomShort').value.trim() || DEFAULT_CONFIG.groom.shortName,
-          parentsText: $('#admGroomParents').value
+          parentsText: formatParentsLineBreaks($('#admGroomParents').value)
         },
         texts: {
           coupleGreeting: $('#admCoupleGreeting').value,
