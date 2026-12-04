@@ -7,6 +7,11 @@
   <title>Undangan Pernikahan Anang &amp; Septi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://wddas-2695c-default-rtdb.asia-southeast1.firebasedatabase.app" crossorigin>
+  <link rel="preload" as="image" href="cover.jpg">
+  <link rel="preload" as="image" href="Pria.png">
+  <link rel="preload" as="image" href="Wanita.png">
+  <link rel="preload" as="video" href="bg.mp4" type="video/mp4">
   <link href="https://fonts.googleapis.com/css2?family=Alice&family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -32,10 +37,10 @@
       max-width: 100% !important;
       min-height: 100% !important;
       overflow-x: hidden !important;
-      background: #100d0a !important;
+      background: #1a140f !important;
     }
     body {
-      background: #100d0a !important;
+      background: #1a140f !important;
       color: var(--cream);
       font-family: Montserrat, sans-serif;
       font-size: calc(16px * var(--font-scale));
@@ -85,6 +90,10 @@
     @keyframes bankShineSweep {
       0%, 60% { left: -120%; }
       100% { left: 160%; }
+    }
+    @keyframes shimmerLoading {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
     }
 
     .script-font { font-family: 'Great Vibes', cursive; }
@@ -148,32 +157,34 @@
       100% { transform: translate3d(calc(var(--drift-x, 14px) * -0.65), -108dvh, 0) rotate(-14deg) scale(.92); opacity: 0; }
     }
 
-    /* Full-screen 9:16 Cover */
+    /* Full-screen 9:16 Cover — langsung tampil hangat & jelas tanpa layar hitam */
     #cover {
       position: fixed !important; inset: 0 !important; margin: auto !important;
       width: min(100vw, calc(100dvh * 9 / 16), var(--mobile-canvas-max-width)) !important;
       height: 100dvh !important; max-height: 100dvh !important; z-index: 1000;
       display: grid; place-items: center; overflow: hidden !important;
-      background: radial-gradient(circle at 50% 22%, #2b2016 0%, #17130f 65%, #100d0a 100%) !important;
-      transition: opacity .75s cubic-bezier(.22, 1, .36, 1), transform .85s cubic-bezier(.22, 1, .36, 1), filter .75s ease, visibility .75s ease;
+      opacity: 1 !important; visibility: visible !important;
+      background: radial-gradient(circle at 50% 28%, #3c2b1c 0%, #221912 62%, #17120d 100%) !important;
+      transition: opacity .38s cubic-bezier(.22, 1, .36, 1), transform .45s cubic-bezier(.22, 1, .36, 1), filter .38s ease, visibility .38s ease;
     }
     #cover::before {
       content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-      background: linear-gradient(180deg, rgba(14, 11, 8, .42) 0%, rgba(14, 11, 8, .10) 45%, rgba(14, 11, 8, .56) 100%);
+      background: linear-gradient(180deg, rgba(20, 15, 11, .36) 0%, rgba(20, 15, 11, .08) 48%, rgba(20, 15, 11, .52) 100%);
     }
     #cover.opening-anim {
-      opacity: 0 !important; transform: scale(1.08) translateY(-18px) !important;
-      filter: blur(6px); pointer-events: none;
+      opacity: 0 !important; transform: scale(1.04) translateY(-10px) !important;
+      filter: blur(2px); pointer-events: none;
     }
-    #cover.closed { opacity: 0; visibility: hidden; pointer-events: none; }
+    #cover.closed { opacity: 0 !important; visibility: hidden !important; pointer-events: none; }
     #cover .cover-photo, #cover #coverPhoto {
       position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important;
       object-fit: cover !important; object-position: center center !important;
-      background: #17130f !important; z-index: 0 !important;
+      background: transparent !important; z-index: 0 !important;
       animation: coverKenBurns 14s ease-in-out infinite alternate;
+      transition: opacity .35s ease;
     }
-    #cover .cover-photo[src=""], #cover #coverPhoto:not([src]), #cover #coverPhoto[src=""] {
-      opacity: 0;
+    #cover .cover-photo.is-empty, #cover .cover-photo.is-error {
+      opacity: 0 !important;
     }
     @keyframes coverKenBurns {
       0% { transform: scale(1) translate3d(0, 0, 0); }
@@ -187,8 +198,8 @@
     }
     .cover-top-brand {
       display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
-      padding: 8px 18px 9px; border: 1px solid rgba(243, 217, 160, .45); border-radius: 999px;
-      background: rgba(20, 16, 12, .52); animation: gentleFloatBadge 3.8s ease-in-out infinite;
+      padding: 8px 18px 9px; border: 1px solid rgba(243, 217, 160, .55); border-radius: 999px;
+      background: rgba(24, 18, 13, .68); animation: gentleFloatBadge 3.8s ease-in-out infinite;
     }
     @keyframes gentleFloatBadge {
       0%, 100% { transform: translateY(0); }
@@ -202,9 +213,9 @@
       50% { transform: scale(1.25); }
     }
     .cover-frame .guest-label, .cover-frame .open-btn { font-family: 'Alice', serif; text-shadow: 0 2px 12px #000; }
-    #cover .guest-label, .cover-frame .guest-label { color: #e0d5c5; font-size: .70rem !important; line-height: 1.35 !important; margin: 0 0 13px !important; }
+    #cover .guest-label, .cover-frame .guest-label { color: #e8dccb; font-size: .70rem !important; line-height: 1.35 !important; margin: 0 0 13px !important; }
     #cover #guestName, .cover-frame #guestName { display: block; margin-top: 4px !important; color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.12rem !important; line-height: 1.2 !important; overflow-wrap: anywhere !important; }
-    #cover .guest-apology, .cover-frame .guest-apology { display: block; margin-top: 5px !important; color: #d6c8b6; font-family: 'Alice', serif; font-size: .54rem !important; line-height: 1.35 !important; letter-spacing: .01em; opacity: .92; }
+    #cover .guest-apology, .cover-frame .guest-apology { display: block; margin-top: 5px !important; color: #dfd2c0; font-family: 'Alice', serif; font-size: .54rem !important; line-height: 1.35 !important; letter-spacing: .01em; opacity: .94; }
     .open-btn {
       position: relative; overflow: hidden; border: 1px solid rgba(255, 230, 180, .95); border-radius: 999px;
       min-height: 42px !important; padding: 10px 18px !important;
@@ -231,10 +242,10 @@
       width: min(100vw, calc(100dvh * 9 / 16), var(--mobile-canvas-max-width)) !important;
       margin-left: auto !important; margin-right: auto !important;
       min-height: 100dvh !important; overflow-x: hidden !important;
-      background: #14100d !important;
+      background: radial-gradient(circle at 50% 18%, #2a2017 0%, #1a140f 65%, #14100c 100%) !important;
       box-shadow: 0 0 50px rgba(0, 0, 0, .75);
-      opacity: 0; transform: translateY(22px) scale(.985);
-      transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .8s cubic-bezier(.22, 1, .36, 1);
+      opacity: 0; transform: translateY(14px) scale(.992);
+      transition: opacity .42s cubic-bezier(.22, 1, .36, 1), transform .48s cubic-bezier(.22, 1, .36, 1);
     }
     #mainContent.visible.reveal-active { opacity: 1; transform: none !important; }
     #mainContent::-webkit-scrollbar { width: 4px; }
@@ -246,13 +257,14 @@
     #mainContent > .hero {
       position: relative !important; z-index: 2 !important; width: 100% !important;
       height: 100dvh !important; min-height: 100dvh !important; overflow: hidden !important;
-      background: #100d0a !important; padding: 0; margin: 0; line-height: 0;
+      background: radial-gradient(circle at 50% 35%, #2e2318 0%, #17120d 100%) !important; padding: 0; margin: 0; line-height: 0;
     }
     #mainContent > .hero .hero-video, #mainContent > .hero video {
       display: block !important; width: 100% !important; height: 100% !important;
       object-fit: cover !important; object-position: center center !important;
-      opacity: .92; background: #100d0a;
+      opacity: .92; background: transparent;
       transform: translateZ(0); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      transition: opacity .35s ease;
     }
     #mainContent .shared-section-video-bg {
       position: fixed !important; top: 0 !important; left: 50% !important;
@@ -262,6 +274,7 @@
       opacity: .42 !important; background: transparent !important; z-index: 0 !important;
       pointer-events: none !important; backface-visibility: hidden; -webkit-backface-visibility: hidden;
       will-change: transform;
+      transition: opacity .35s ease;
     }
     #mainContent > .section:not(.hero), #mainContent > .closing, #mainContent > footer {
       position: relative !important; z-index: 1 !important; background: transparent !important;
@@ -281,10 +294,20 @@
     }
 
     .reveal-item {
-      opacity: 0; transform: translateY(24px);
-      transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1);
+      opacity: 0; transform: translateY(16px);
+      transition: opacity .42s cubic-bezier(.22, 1, .36, 1), transform .45s cubic-bezier(.22, 1, .36, 1);
     }
     .reveal-item.is-shown { opacity: 1; transform: translateY(0); }
+
+    /* Smooth image loading appearance */
+    img.lazy-media-loading {
+      background: linear-gradient(90deg, rgba(197, 164, 109, .08) 25%, rgba(246, 223, 170, .18) 50%, rgba(197, 164, 109, .08) 75%);
+      background-size: 200% 100%;
+      animation: shimmerLoading 1.6s linear infinite;
+    }
+    img.lazy-media-ready {
+      animation: none;
+    }
 
     /* ==========================================================================
        TYPOGRAPHY & IKONIK BERGERAK PADA SEMUA JUDUL SECTION
@@ -346,7 +369,9 @@
       -webkit-backdrop-filter: blur(3px);
     }
     .portrait { width: min(72%, 245px); aspect-ratio: 3/4; object-fit: contain; object-position: center center; overflow: visible; margin: 0 auto 18px; border: 0; padding: 0; background: transparent; box-shadow: none; }
-    .portrait[src=""], .story-card img[src=""], .closing-photo-frame img[src=""] { display: none !important; }
+    .portrait.is-empty, .portrait.is-error,
+    .story-card img.is-empty, .story-card img.is-error,
+    .closing-photo-frame img.is-empty, .closing-photo-frame img.is-error { display: none !important; }
     .couple-full-name { display: block; font-family: Montserrat, sans-serif; font-size: clamp(1.05rem, 3.8vw, 1.3rem); font-weight: 700; color: var(--cream); line-height: 1.45; margin: 0 0 6px; }
     .couple-name { font-family: 'Great Vibes', cursive; font-size: clamp(2.7rem, 8vw, 4rem); font-weight: 400; color: var(--gold); line-height: 1.2; margin: 4px 0 10px; }
     .couple-info { color: #cfc1ae; font-size: .8rem; margin-top: 8px; line-height: 1.85; white-space: pre-line; }
@@ -979,11 +1004,11 @@
         <div>
           <p class="eyebrow" id="coupleEyebrow">The Bride &amp; Groom</p>
           <h2 class="section-title" id="coupleGreeting">Assalamu’alaikum<br>Warahmatullahi Wabarakatuh</h2>
-          <p class="section-desc" id="coupleIntro">Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra & putri kami.</p>
+          <p class="section-desc" id="coupleIntro">Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan Putra & Putri kami.</p>
         </div>
         <div class="couple-grid">
           <article class="couple-card">
-            <img class="portrait" id="groomPhoto" src="Pria.png" alt="Foto mempelai pria" loading="lazy" decoding="async">
+            <img class="portrait" id="groomPhoto" src="Pria.png" alt="Foto mempelai pria" decoding="async" fetchpriority="high">
             <strong class="couple-full-name" id="groomFullName">Setianang Puji Utomo</strong>
             <h3 class="couple-name" id="groomName">Anang</h3>
             <p class="couple-info" id="groomParents">Putra Ke-1
@@ -991,7 +1016,7 @@ Bapak Sumardi &amp; Ibu Mumaetun</p>
           </article>
           <div class="couple-joiner" aria-label="dan">&amp;</div>
           <article class="couple-card">
-            <img class="portrait" id="bridePhoto" src="Wanita.png" alt="Foto mempelai wanita" loading="lazy" decoding="async">
+            <img class="portrait" id="bridePhoto" src="Wanita.png" alt="Foto mempelai wanita" decoding="async" fetchpriority="high">
             <strong class="couple-full-name" id="brideFullName">Tri Septiyani</strong>
             <h3 class="couple-name" id="brideName">Septi</h3>
             <p class="couple-info" id="brideParents">Putri Ke-3
@@ -1010,9 +1035,9 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
           <p class="section-desc" id="storySubtitle">Setiap kisah memiliki awal yang indah. Inilah perjalanan yang membawa kami sampai pada hari istimewa ini.</p>
         </div>
         <div class="story-grid" id="storyGrid">
-          <article class="story-card"><img class="story-lightbox-trigger" id="storyImg0" src="cerita1.jpg" alt="Momen kebersamaan pertama" loading="lazy" decoding="async"></article>
-          <article class="story-card"><img class="story-lightbox-trigger" id="storyImg1" src="cerita2.jpg" alt="Momen kebersamaan kedua" loading="lazy" decoding="async"></article>
-          <article class="story-card"><img class="story-lightbox-trigger" id="storyImg2" src="cerita3.jpg" alt="Momen kebersamaan ketiga" loading="lazy" decoding="async"></article>
+          <article class="story-card"><img class="story-lightbox-trigger" id="storyImg0" src="cerita1.jpg" alt="Momen kebersamaan pertama" decoding="async"></article>
+          <article class="story-card"><img class="story-lightbox-trigger" id="storyImg1" src="cerita2.jpg" alt="Momen kebersamaan kedua" decoding="async"></article>
+          <article class="story-card"><img class="story-lightbox-trigger" id="storyImg2" src="cerita3.jpg" alt="Momen kebersamaan ketiga" decoding="async"></article>
         </div>
         <p class="story-long-text" id="storyLongText">Tidak ada pertemuan yang benar-benar kebetulan. Kami percaya, setiap langkah dan cerita telah membawa kami menuju hari ini. Dari dua perjalanan yang berbeda, Allah mempertemukan kami untuk saling mengenal, belajar, tumbuh, dan akhirnya memilih berjalan bersama. Semoga awal ini menjadi perjalanan penuh cinta, kesabaran, keberkahan, dan doa hingga selamanya.</p>
       </div>
@@ -1060,9 +1085,9 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             <div class="ornament"><span class="ornament-symbol">✦</span></div>
             <p class="event-date date-bold" id="akadDateText"><strong>15 Januari 2027</strong></p>
             <p id="akadVenue">Kediaman Mempelai Wanita</p>
-            <p id="akadAddress">Tampingan, Sukomarto, Jumo, Temanggung</p>
+            <p id="akadAddress">Tampingan,Sukomarto,jumo,Temanggung</p>
             <div class="event-actions">
-              <a class="btn btn-outline" id="akadMap" href="https://maps.app.goo.gl/44vReXhLPVmesooq5" target="_blank" rel="noopener">Lihat Lokasi</a>
+              <a class="btn btn-outline" id="akadMap" href="https://maps.app.goo.gl/vXxmZpUhXHVq5JkGA" target="_blank" rel="noopener">Lihat Lokasi</a>
             </div>
           </article>
           <article class="event-card">
@@ -1071,9 +1096,9 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             <div class="ornament"><span class="ornament-symbol">✦</span></div>
             <p class="event-date date-bold" id="resepsiDateText"><strong>15 Januari 2027</strong></p>
             <p id="resepsiVenue">Kediaman Mempelai Wanita</p>
-            <p id="resepsiAddress">Tampingan, Sukomarto, Jumo, Temanggung</p>
+            <p id="resepsiAddress">Tampingan,Sukomarto,jumo,Temanggung</p>
             <div class="event-actions">
-              <a class="btn btn-outline" id="resepsiMap" href="https://maps.app.goo.gl/44vReXhLPVmesooq5" target="_blank" rel="noopener">Lihat Lokasi</a>
+              <a class="btn btn-outline" id="resepsiMap" href="https://maps.app.goo.gl/vXxmZpUhXHVq5JkGA" target="_blank" rel="noopener">Lihat Lokasi</a>
             </div>
           </article>
           <article class="event-card" id="ngunduhCard">
@@ -1082,9 +1107,9 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             <div class="ornament"><span class="ornament-symbol">✦</span></div>
             <p class="event-date date-bold ngunduh-date-highlight" id="ngunduhDateText"><strong>18 Januari 2027</strong></p>
             <p id="ngunduhVenue">Kediaman Mempelai Pria</p>
-            <p id="ngunduhAddress">Rt.10/Rw.02, Tawangsari, Wonoboyo, Temanggung</p>
+            <p id="ngunduhAddress">Rt.10/Rw.02,Tawangsari,Wonoboyo,Temanggung</p>
             <div class="event-actions">
-              <a class="btn btn-outline" id="ngunduhMap" href="https://maps.app.goo.gl/nspxSZZGVu68S6Hg7" target="_blank" rel="noopener">Lihat Lokasi</a>
+              <a class="btn btn-outline" id="ngunduhMap" href="https://maps.app.goo.gl/tsuKDsgsA4kyEV6C9" target="_blank" rel="noopener">Lihat Lokasi</a>
             </div>
           </article>
         </div>
@@ -1108,8 +1133,8 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             <label for="rsvpAttendance">Konfirmasi Kehadiran</label>
             <select class="form-control" id="rsvpAttendance" name="attendance" required>
               <option value="">Pilih jawaban</option>
-              <option value="Hadir">Akan Hadir</option>
-              <option value="Tidak hadir">Mohon Maaf, Belum Bisa Hadir</option>
+              <option value="Hadir">InsyaAllah hadir</option>
+              <option value="Tidak hadir">Mohon maaf, belum bisa hadir</option>
             </select>
           </div>
           <div class="form-group">
@@ -1185,7 +1210,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
       <div class="section-inner reveal-item">
         <p class="eyebrow" id="closingEyebrow">Forever Begins Here</p>
         <figure class="closing-photo-frame">
-          <img id="closingPhoto" src="close.jpg" alt="Foto penutup pengantin" loading="lazy" decoding="async">
+          <img id="closingPhoto" src="close.jpg" alt="Foto penutup pengantin" decoding="async">
         </figure>
         <h2 id="closingNames">Anang &amp; Septi</h2>
         <p id="closingMessage1">Terima kasih telah menjadi bagian dari cerita kami. Kehadiran, doa, dan restu yang Anda berikan adalah kebahagiaan yang begitu berarti bagi kami. Semoga Allah senantiasa melimpahkan keberkahan, menjaga langkah kita dalam kebaikan, dan mempertemukan kita kembali dalam kebahagiaan.</p>
@@ -1380,7 +1405,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             <label>Atas Nama Rekening 1</label>
             <input type="text" class="admin-input" id="admBank1Owner">
           </div>
-          <hr style="border:0;border-top:1px solid rgba(197,164,109,.2);margin:8px 0">
+          <hr style="border:0;border-top:1px solid rgba(197, 164, 109, .2);margin:8px 0">
           <div class="admin-row">
             <div class="admin-field">
               <label>Bank 2</label>
@@ -1395,7 +1420,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             <label>Atas Nama Rekening 2</label>
             <input type="text" class="admin-input" id="admBank2Owner">
           </div>
-          <hr style="border:0;border-top:1px solid rgba(197,164,109,.2);margin:8px 0">
+          <hr style="border:0;border-top:1px solid rgba(197, 164, 109, .2);margin:8px 0">
           <div class="admin-row">
             <div class="admin-field">
               <label>Bank 3</label>
@@ -1410,7 +1435,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             <label>Atas Nama Rekening 3</label>
             <input type="text" class="admin-input" id="admBank3Owner">
           </div>
-          <hr style="border:0;border-top:1px solid rgba(197,164,109,.2);margin:8px 0">
+          <hr style="border:0;border-top:1px solid rgba(197, 164, 109, .2);margin:8px 0">
           <div class="admin-field">
             <label>Nama Penerima Kado/Hadiah</label>
             <input type="text" class="admin-input" id="admGiftRecipient">
@@ -1434,7 +1459,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             <div class="media-upload-row">
               <img class="media-thumb-preview" id="thumbGroomPhoto" src="" alt="">
               <button type="button" class="media-upload-btn" data-media-target="groomPhoto" data-accept="image/*">Unggah Foto</button>
-              <span class="media-status-tag" id="statusGroomPhoto">Pria.png (kosong)</span>
+              <span class="media-status-tag" id="statusGroomPhoto">Pria.png (aset folder)</span>
             </div>
           </div>
           <div class="admin-field">
@@ -1442,7 +1467,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             <div class="media-upload-row">
               <img class="media-thumb-preview" id="thumbBridePhoto" src="" alt="">
               <button type="button" class="media-upload-btn" data-media-target="bridePhoto" data-accept="image/*">Unggah Foto</button>
-              <span class="media-status-tag" id="statusBridePhoto">Wanita.png (kosong)</span>
+              <span class="media-status-tag" id="statusBridePhoto">Wanita.png (aset folder)</span>
             </div>
           </div>
 
@@ -1451,7 +1476,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             <div class="media-upload-row">
               <img class="media-thumb-preview" id="thumbStory0" src="" alt="">
               <button type="button" class="media-upload-btn" data-media-target="story0" data-accept="image/*">Unggah Foto</button>
-              <span class="media-status-tag" id="statusStory0">cerita1.jpg (kosong)</span>
+              <span class="media-status-tag" id="statusStory0">cerita1.jpg (aset folder)</span>
             </div>
           </div>
           <div class="admin-field">
@@ -1459,7 +1484,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             <div class="media-upload-row">
               <img class="media-thumb-preview" id="thumbStory1" src="" alt="">
               <button type="button" class="media-upload-btn" data-media-target="story1" data-accept="image/*">Unggah Foto</button>
-              <span class="media-status-tag" id="statusStory1">cerita2.jpg (kosong)</span>
+              <span class="media-status-tag" id="statusStory1">cerita2.jpg (aset folder)</span>
             </div>
           </div>
           <div class="admin-field">
@@ -1467,7 +1492,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             <div class="media-upload-row">
               <img class="media-thumb-preview" id="thumbStory2" src="" alt="">
               <button type="button" class="media-upload-btn" data-media-target="story2" data-accept="image/*">Unggah Foto</button>
-              <span class="media-status-tag" id="statusStory2">cerita3.jpg (kosong)</span>
+              <span class="media-status-tag" id="statusStory2">cerita3.jpg (aset folder)</span>
             </div>
           </div>
 
@@ -1476,7 +1501,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             <div class="media-upload-row">
               <img class="media-thumb-preview" id="thumbRsvpBg" src="" alt="">
               <button type="button" class="media-upload-btn" data-media-target="rsvpBackground" data-accept="image/*">Unggah Foto</button>
-              <span class="media-status-tag" id="statusRsvpBg">rsvp.jpg (kosong)</span>
+              <span class="media-status-tag" id="statusRsvpBg">rsvp.jpg (aset folder)</span>
             </div>
           </div>
 
@@ -1485,7 +1510,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             <div class="media-upload-row">
               <img class="media-thumb-preview" id="thumbClosingPhoto" src="" alt="">
               <button type="button" class="media-upload-btn" data-media-target="closingPhoto" data-accept="image/*">Unggah Foto</button>
-              <span class="media-status-tag" id="statusClosingPhoto">close.jpg (kosong)</span>
+              <span class="media-status-tag" id="statusClosingPhoto">close.jpg (aset folder)</span>
             </div>
           </div>
           <div class="admin-field">
@@ -1493,7 +1518,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             <div class="media-upload-row">
               <img class="media-thumb-preview" id="thumbClosingBg" src="" alt="">
               <button type="button" class="media-upload-btn" data-media-target="closingBg" data-accept="image/*">Unggah Foto</button>
-              <span class="media-status-tag" id="statusClosingBg">fotoclose.jpg (kosong)</span>
+              <span class="media-status-tag" id="statusClosingBg">fotoclose.jpg (aset folder)</span>
             </div>
           </div>
 
@@ -1502,28 +1527,28 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             <div class="media-upload-row">
               <img class="media-thumb-preview" id="thumbCoverPhoto" src="" alt="">
               <button type="button" class="media-upload-btn" data-media-target="coverPhoto" data-accept="image/*">Unggah Foto</button>
-              <span class="media-status-tag" id="statusCoverPhoto">cover.jpg (kosong)</span>
+              <span class="media-status-tag" id="statusCoverPhoto">cover.jpg (aset folder)</span>
             </div>
           </div>
           <div class="admin-field">
             <label>Video Opening (Nama aset: video1.mp4)</label>
             <div class="media-upload-row">
               <button type="button" class="media-upload-btn" data-media-target="openingVideo" data-accept="video/*">Unggah Video</button>
-              <span class="media-status-tag" id="statusOpeningVideo">video1.mp4 (kosong)</span>
+              <span class="media-status-tag" id="statusOpeningVideo">video1.mp4 (aset folder)</span>
             </div>
           </div>
           <div class="admin-field">
             <label>Video Background Utama (Nama aset: bg.mp4)</label>
             <div class="media-upload-row">
               <button type="button" class="media-upload-btn" data-media-target="bgVideo" data-accept="video/*">Unggah Video</button>
-              <span class="media-status-tag" id="statusBgVideo">bg.mp4 (kosong)</span>
+              <span class="media-status-tag" id="statusBgVideo">bg.mp4 (aset folder)</span>
             </div>
           </div>
           <div class="admin-field">
             <label>Musik Latar (Nama aset: music.mp3)</label>
             <div class="media-upload-row">
               <button type="button" class="media-upload-btn" data-media-target="musicAudio" data-accept="audio/*">Unggah Audio</button>
-              <span class="media-status-tag" id="statusMusicAudio">music.mp3 (kosong)</span>
+              <span class="media-status-tag" id="statusMusicAudio">music.mp3 (aset folder)</span>
             </div>
           </div>
 
@@ -1597,7 +1622,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
     <button id="closeToast" type="button" aria-label="Tutup notifikasi">×</button>
   </div>
 
-  <audio id="weddingMusic" src="music.mp3" autoplay loop preload="auto"></audio>
+  <audio id="weddingMusic" src="music.mp3" autoplay loop preload="metadata"></audio>
   <button class="music-toggle is-paused" id="musicToggle" type="button" aria-label="Putar atau jeda musik latar" title="Musik Latar"><span class="music-note-glyph" aria-hidden="true">♫</span></button>
   <button class="back-top" id="backTop" type="button" aria-label="Kembali ke atas">↑</button>
 
@@ -1605,13 +1630,13 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
     'use strict';
 
     // Target Firebase Realtime Database URL
-    const FIREBASE_DB_URL = 'https://wddas-2695c-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const FIREBASE_DB_URL = 'https://undangan-e826b-default-rtdb.firebaseio.com/';
     const ADMIN_PASSWORD = atob('MDMxMzI2');
     let isAdminLoggedIn = sessionStorage.getItem('sa_wedding_admin') === 'true';
 
     // Link Maps Utama
     const MAPS_AKAD_RESEPSI = 'https://maps.app.goo.gl/KYdAduQLdMbiKBDj7';
-    const MAPS_NGUNDUH_MANTU = 'https://maps.app.goo.gl/sZYPsot4GTTXLbnu9';
+    const MAPS_NGUNDUH_MANTU = 'https://maps.app.goo.gl/tsuKDsgsA4kyEV6C9';
 
     // Asset file names & default local paths inside the same folder
     const ASSET_NAMES = {
@@ -1664,7 +1689,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
       },
       texts: {
         coupleGreeting: 'Assalamu’alaikum\nWarahmatullahi Wabarakatuh',
-        coupleIntro: 'Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putri kami.',
+        coupleIntro: 'Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan Putra & Putri kami.',
         quoteTranslation: '“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”',
         quoteSource: 'QS. Ar-Rum: 21',
         storyLongText: 'Tidak ada pertemuan yang benar-benar kebetulan. Kami percaya, setiap langkah dan cerita telah membawa kami menuju hari ini. Dari dua perjalanan yang berbeda, Allah mempertemukan kami untuk saling mengenal, belajar, tumbuh, dan akhirnya memilih berjalan bersama. Semoga awal ini menjadi perjalanan penuh cinta, kesabaran, keberkahan, dan doa hingga selamanya.',
@@ -1927,6 +1952,41 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
       return resolveAssetUrl(value, fallbackSrc);
     }
 
+    const preloadedImageUrls = new Set();
+    function preloadImageUrl(url) {
+      if (!url || preloadedImageUrls.has(url)) return;
+      preloadedImageUrls.add(url);
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = url;
+    }
+
+    function warmUpAllInvitationAssets() {
+      const m = CONFIG.media || DEFAULT_CONFIG.media;
+      const priorityImages = [
+        resolveAssetUrl(m.coverPhoto, DEFAULT_CONFIG.media.coverPhoto),
+        resolveAssetUrl(m.groomPhoto, DEFAULT_CONFIG.media.groomPhoto),
+        resolveAssetUrl(m.bridePhoto, DEFAULT_CONFIG.media.bridePhoto),
+        resolveAssetUrl(m.closingPhoto, DEFAULT_CONFIG.media.closingPhoto),
+        resolveAssetUrl(m.closingBackground, DEFAULT_CONFIG.media.closingBackground),
+        resolveAssetUrl(m.rsvpBackground, DEFAULT_CONFIG.media.rsvpBackground),
+        ...(m.storyPhotos || []).map((s, i) => resolveAssetUrl(s, DEFAULT_CONFIG.media.storyPhotos[i])),
+        ...getGalleryPhotoSources().slice(0, 6)
+      ].filter(Boolean);
+
+      priorityImages.forEach(preloadImageUrl);
+
+      ['#heroVideo', '#sharedSectionBackground'].forEach(sel => {
+        const vid = $(sel);
+        if (vid && vid.getAttribute('src')) {
+          vid.preload = 'auto';
+          if (vid.readyState === 0) {
+            try { vid.load(); } catch (e) {}
+          }
+        }
+      });
+    }
+
     let sseDebounceTimer = null;
 
     function normalizeMapUrl(url, defaultUrl) {
@@ -1946,7 +2006,6 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
       const remoteBride = remote.bride || {};
       const remoteGroom = remote.groom || {};
 
-      // Prioritaskan 18 Januari 2027 jika remote belum diperbarui secara eksplisit setelah versi ini
       const hasCustomNgunduh = Boolean(remoteNgunduh.explicitlyUpdated20270118);
       const finalNgunduhDate = hasCustomNgunduh && remoteNgunduh.date
         ? remoteNgunduh.date
@@ -2231,6 +2290,11 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             videoEl.play().catch(() => {});
           }
         });
+        videoEl.addEventListener('canplay', () => {
+          if (shouldVideoPlayNow(videoEl) && videoEl.paused) {
+            videoEl.play().catch(() => {});
+          }
+        });
       }
     }
 
@@ -2254,16 +2318,48 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
           videoEl.pause();
           videoEl.removeAttribute('src');
         }
-      } else if (targetSrc && shouldVideoPlayNow(videoEl) && videoEl.paused) {
-        videoEl.play().catch(() => {});
+      } else if (targetSrc) {
+        if (videoEl.readyState === 0) {
+          try { videoEl.load(); } catch (e) {}
+        }
+        if (shouldVideoPlayNow(videoEl) && videoEl.paused) {
+          videoEl.play().catch(() => {});
+        }
       }
+    }
+
+    function attachImageVisibilityGuards(imgEl) {
+      if (!imgEl || imgEl.dataset.visGuardAttached === 'true') return;
+      imgEl.dataset.visGuardAttached = 'true';
+      imgEl.addEventListener('error', () => {
+        imgEl.classList.remove('lazy-media-loading');
+        imgEl.classList.add('is-error');
+      });
+      imgEl.addEventListener('load', () => {
+        if (imgEl.getAttribute('src')) {
+          imgEl.classList.remove('is-error', 'is-empty', 'lazy-media-loading');
+          imgEl.classList.add('lazy-media-ready');
+        }
+      });
     }
 
     function setImageSrcOrEmpty(imgEl, src, fallbackSrc = '') {
       if (!imgEl) return;
+      attachImageVisibilityGuards(imgEl);
       const resolved = resolveAssetUrl(src, fallbackSrc);
+      if (!resolved) {
+        imgEl.classList.add('is-empty');
+        imgEl.removeAttribute('src');
+        return;
+      }
+      imgEl.classList.remove('is-empty', 'is-error');
       if (imgEl.getAttribute('src') !== resolved) {
+        imgEl.classList.remove('lazy-media-ready');
+        imgEl.classList.add('lazy-media-loading');
         imgEl.setAttribute('src', resolved);
+      } else if (imgEl.complete && imgEl.naturalWidth > 0) {
+        imgEl.classList.remove('lazy-media-loading');
+        imgEl.classList.add('lazy-media-ready');
       }
     }
 
@@ -2278,6 +2374,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
         return;
       }
 
+      preloadImageUrl(resolvedUrl);
       document.documentElement.style.setProperty('--closing-bg-image', `url("${resolvedUrl}")`);
       closingEl.classList.add('has-closing-bg');
 
@@ -2329,6 +2426,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
       setImageSrcOrEmpty($('#groomPhoto'), m.groomPhoto, DEFAULT_CONFIG.media.groomPhoto);
 
       const rsvpBgResolved = resolveAssetUrl(m.rsvpBackground, DEFAULT_CONFIG.media.rsvpBackground);
+      if (rsvpBgResolved) preloadImageUrl(rsvpBgResolved);
       document.documentElement.style.setProperty(
         '--rsvp-bg-image',
         rsvpBgResolved ? `url('${rsvpBgResolved}')` : 'none'
@@ -2400,6 +2498,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
       renderBankGrid();
       renderStoryGrid();
       renderGalleryGrid();
+      warmUpAllInvitationAssets();
       updateCountdown();
       syncAllVideoPlayback();
       updateAdminLinksPreview();
@@ -2483,7 +2582,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
         item.className = 'gallery-item';
         const isHiddenInPreview = !isFullGalleryExpanded && idx >= FIXED_ASSETS.previewCount;
         if (isHiddenInPreview || !src) item.hidden = true;
-        item.innerHTML = `<img src="${escapeHTML(src)}" alt="Foto galeri ${idx + 1}" loading="lazy" decoding="async">`;
+        item.innerHTML = `<img class="lazy-media-loading" src="${escapeHTML(src)}" alt="Foto galeri ${idx + 1}" decoding="async" onload="this.classList.remove('lazy-media-loading'); this.classList.add('lazy-media-ready');" onerror="this.classList.remove('lazy-media-loading'); this.classList.add('is-error'); if (this.closest('.gallery-item')) this.closest('.gallery-item').hidden = true;">`;
         galleryGrid.appendChild(item);
       });
 
@@ -2497,7 +2596,9 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
     $('#viewGalleryBtn')?.addEventListener('click', () => {
       isFullGalleryExpanded = !isFullGalleryExpanded;
       renderGalleryGrid();
-      if (!isFullGalleryExpanded) {
+      if (isFullGalleryExpanded) {
+        getGalleryPhotoSources().slice(FIXED_ASSETS.previewCount).forEach(preloadImageUrl);
+      } else {
         $('#gallery')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
@@ -2531,6 +2632,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
 
     function openInvitationNow() {
       initAmbientLoveStars();
+      warmUpAllInvitationAssets();
       userManuallyPausedMusic = false;
       hasUserInteractedForAudio = true;
       attemptAutoplayMusic(true);
@@ -2551,15 +2653,18 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
           startBottomWishBubbleTicker();
           attemptAutoplayMusic(true);
 
-          ['#heroVideo', '#sharedSectionBackground'].forEach(sel => {
+          ['#sharedSectionBackground', '#heroVideo'].forEach(sel => {
             const vid = $(sel);
             if (vid) {
               ensureLoopingVideo(vid);
+              if (vid.readyState === 0 && vid.getAttribute('src')) {
+                try { vid.load(); } catch (e) {}
+              }
               vid.play().catch(() => {});
             }
           });
           syncAllVideoPlayback();
-        }, 380);
+        }, 180);
       }
     }
 
@@ -2584,7 +2689,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
             obs.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.04, rootMargin: '120px 0px' });
       items.forEach(el => obs.observe(el));
     }
 
@@ -2969,7 +3074,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
         stopSynthMelody();
         if (!audioEl) return false;
         audioEl.loop = true;
-        audioEl.preload = 'auto';
+        audioEl.preload = 'metadata';
         try {
           await audioEl.play();
           userManuallyPausedMusic = false;
@@ -3127,7 +3232,7 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
         const box = document.createElement('div');
         box.className = 'gallery-slot-box';
         box.innerHTML = `
-          <img src="${escapeHTML(src)}" alt="Galeri ${i + 1}">
+          <img src="${escapeHTML(src)}" alt="Galeri ${i + 1}" onerror="this.classList.add('is-error');">
           <button type="button" data-gallery-slot="${i}">Foto ${i + 1}</button>
         `;
         grid.appendChild(box);
@@ -3417,13 +3522,17 @@ Bapak Sunardi &amp; Ibu Robiyah</p>
       initAmbientLoveStars();
       initGuestNameFromUrl();
       renderAllDynamicContent();
+      warmUpAllInvitationAssets();
       renderWishesList();
       syncAdminUiState();
       updateCountdown();
       setInterval(updateCountdown, 1000);
       unlockAutoplayOnFirstGesture();
       attemptAutoplayMusic(false);
-      loadInitialFirebaseData().then(() => attemptAutoplayMusic(false));
+      loadInitialFirebaseData().then(() => {
+        warmUpAllInvitationAssets();
+        attemptAutoplayMusic(false);
+      });
       startFirebaseRealtimeStream();
     });
   </script>
